@@ -7,14 +7,14 @@ public class PercentageDiscount implements DiscountStrategy {
 
     public PercentageDiscount(int percent) {
         if (percent < 0 || percent > 100) {
-            throw new IllegalArgumentException("Phần trăm giảm phải trong khoảng 0..100");
+            throw new IllegalArgumentException("Phan tram giam phai trong khoang 0..100");
         }
         this.percent = percent;
     }
 
     @Override
     public String getName() {
-        return "Giảm " + percent + "%";
+        return "Giam " + percent + "%";
     }
 
     @Override

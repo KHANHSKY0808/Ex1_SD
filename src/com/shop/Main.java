@@ -18,26 +18,26 @@ public class Main {
 
     public static void main(String[] args) {
         // 1. Tạo 2 sản phẩm lẻ
-        CartItem designPatternsBook = new Product("Sách Design Patterns", 300_000);
-        CartItem signingPen = new Product("Bút ký", 50_000);
+        CartItem designPatternsBook = new Product(" Design Patterns Book", 300_000);
+        CartItem pen = new Product("Pen", 50_000);
 
         // 2. Tạo Combo Sinh Viên (Composite)
-        Combo studentCombo = new Combo("Combo Sinh Viên");
-        studentCombo.add(new Product("Tai nghe", 400_000));
-        studentCombo.add(new Product("Chuột", 200_000));
+        Combo studentCombo = new Combo("Student Combo");
+        studentCombo.add(new Product("Headphone", 400_000));
+        studentCombo.add(new Product("Mouse", 200_000));
 
         // 3. Thêm vào giỏ và duyệt bằng Iterator
         ShoppingCart cart = new ShoppingCart();
         cart.addItem(designPatternsBook);
-        cart.addItem(signingPen);
+        cart.addItem(pen);
         cart.addItem(studentCombo);
 
-        System.out.println("===== CHI TIẾT GIỎ HÀNG =====");
+        System.out.println("===== CHI TIET GIO HANG =====");
         Iterator iterator = cart.createIterator();
         while (iterator.hasNext()) {
             iterator.next().display("");
         }
-        System.out.println("Tổng tiền gốc: " + MoneyFormatter.format(cart.getTotalPrice()));
+        System.out.println("Tong tien goc : " + MoneyFormatter.format(cart.getTotalPrice()));
 
         // 4. Bọc dịch vụ bổ sung bằng Decorator
         Order order = new BasicOrder(cart);
@@ -45,9 +45,9 @@ public class Main {
         order = new ExpressShippingDecorator(order);
 
         System.out.println();
-        System.out.println("===== DỊCH VỤ BỔ SUNG =====");
+        System.out.println("===== Dich vu bo sung =====");
         System.out.println(order.getDescription());
-        System.out.println("Tổng sau dịch vụ: " + MoneyFormatter.format(order.getCost()));
+        System.out.println("Tong sau dich vu : " + MoneyFormatter.format(order.getCost()));
 
         // 5. Áp dụng Strategy giảm giá, đổi chiến lược lúc runtime
         CheckoutService checkout = new CheckoutService(new PercentageDiscount(10));
@@ -59,7 +59,7 @@ public class Main {
 
     private static void printPayment(CheckoutService checkout, Order order) {
         System.out.println();
-        System.out.println("===== THANH TOÁN: " + checkout.getDiscountStrategy().getName() + " =====");
-        System.out.println("Số tiền thanh toán: " + MoneyFormatter.format(checkout.calculateFinalAmount(order)));
+        System.out.println("===== THANH TOAN: " + checkout.getDiscountStrategy().getName() + " =====");
+        System.out.println("So tien thanh toan: " + MoneyFormatter.format(checkout.calculateFinalAmount(order)));
     }
 }

@@ -11,7 +11,7 @@ public class FragileInsuranceDecorator extends OrderServiceDecorator {
 
     @Override
     protected String getServiceName() {
-        return "Bảo hiểm rơi vỡ";
+        return "Fragile Insurance";
     }
 
     @Override

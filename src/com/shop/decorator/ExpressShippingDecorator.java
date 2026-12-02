@@ -11,7 +11,7 @@ public class ExpressShippingDecorator extends OrderServiceDecorator {
 
     @Override
     protected String getServiceName() {
-        return "Giao hàng hỏa tốc";
+        return "Express Shipping";
     }
 
     @Override

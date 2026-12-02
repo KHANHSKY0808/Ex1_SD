@@ -11,7 +11,7 @@ public class GiftWrapDecorator extends OrderServiceDecorator {
 
     @Override
     protected String getServiceName() {
-        return "Gói quà tặng";
+        return "Gift Wrap";
     }
 
     @Override

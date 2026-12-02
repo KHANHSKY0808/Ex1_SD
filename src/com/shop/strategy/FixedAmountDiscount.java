@@ -2,7 +2,10 @@ package com.shop.strategy;
 
 import com.shop.MoneyFormatter;
 
-/** GoF role: ConcreteStrategy. Giảm trực tiếp số tiền cố định khi đơn đạt mức tối thiểu. */
+/**
+ * GoF role: ConcreteStrategy. Giảm trực tiếp số tiền cố định khi đơn đạt mức
+ * tối thiểu.
+ */
 public class FixedAmountDiscount implements DiscountStrategy {
 
     private final long discountAmount;
@@ -15,8 +18,8 @@ public class FixedAmountDiscount implements DiscountStrategy {
 
     @Override
     public String getName() {
-        return "Giảm trực tiếp " + MoneyFormatter.format(discountAmount)
-                + " (đơn từ " + MoneyFormatter.format(minimumOrderAmount) + ")";
+        return "Giam truc tiep " + MoneyFormatter.format(discountAmount)
+                + " (don tu " + MoneyFormatter.format(minimumOrderAmount) + ")";
     }
 
     @Override

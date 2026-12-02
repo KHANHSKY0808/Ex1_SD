@@ -5,7 +5,7 @@ public class NoDiscount implements DiscountStrategy {
 
     @Override
     public String getName() {
-        return "Không giảm giá";
+        return "Khong giam gia";
     }
 
     @Override

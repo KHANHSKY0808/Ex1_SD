@@ -10,7 +10,7 @@ public class Product implements CartItem {
 
     public Product(String name, long price) {
         if (price < 0) {
-            throw new IllegalArgumentException("Giá sản phẩm không được âm");
+            throw new IllegalArgumentException("Gia san pham khong duoc am");
         }
         this.name = name;
         this.price = price;

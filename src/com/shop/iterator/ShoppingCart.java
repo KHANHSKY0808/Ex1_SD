@@ -53,7 +53,7 @@ public class ShoppingCart implements ItemCollection {
         @Override
         public CartItem next() {
             if (!hasNext()) {
-                throw new NoSuchElementException("Không còn phần tử trong giỏ hàng");
+                throw new NoSuchElementException("Khong con phan tu trong gio hang");
             }
             return items.get(position++);
         }

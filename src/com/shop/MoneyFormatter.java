@@ -19,6 +19,6 @@ public final class MoneyFormatter {
     }
 
     public static String format(long amount) {
-        return VND_FORMAT.format(amount) + "đ";
+        return VND_FORMAT.format(amount) + " VND";
     }
 }

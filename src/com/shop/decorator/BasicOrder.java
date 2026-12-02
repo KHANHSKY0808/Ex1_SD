@@ -13,7 +13,7 @@ public class BasicOrder implements Order {
 
     @Override
     public String getDescription() {
-        return "Đơn hàng";
+        return "Basic Order";
     }
 
     @Override
